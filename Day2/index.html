@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Demo Day 2</h1>
+    <script>
+        // const userInput = "23"
+
+        // if (userInput == 23){
+        //     console.log("The number is 23");
+        //     console.log(`The type of user input is: ${typeof userInput}`);
+        // }
+
+        // if (userInput === 23){
+        //     console.log("Now the data type and its value are same");
+            
+        // } else{
+        //     console.log("The data type or the value does not match");
+            
+        // }
+
+        const menuItem = {
+            id: "ITEM-1",
+            name: "Idli",
+            price: 50,
+            isVeg: true,
+
+            getFormattedPrice(){
+                return `Rs.${this.price}`
+            }
+        }
+
+        console.log(menuItem.id);
+        console.log(menuItem.name);
+        console.log(menuItem.getFormattedPrice());
+        
+    </script>
+</body>
+</html>

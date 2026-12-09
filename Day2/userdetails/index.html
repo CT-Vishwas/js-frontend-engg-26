@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Details Form</title>
+  <style>
+    :root {
+      font-family: Arial, sans-serif;
+      color: #1f2937;
+      background: #f3f4f6;
+    }
+ 
+    * { box-sizing: border-box; }
+ 
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+ 
+    .container {
+      width: min(460px, 100%);
+    }
+ 
+    form,
+    .card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+ 
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+    }
+ 
+    h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+    }
+ 
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 700;
+    }
+ 
+    input,
+    select,
+    button {
+      width: 100%;
+      border-radius: 8px;
+      font: inherit;
+    }
+ 
+    input,
+    select {
+      border: 1px solid #d1d5db;
+      padding: 11px 12px;
+    }
+ 
+    button {
+      border: 0;
+      padding: 12px;
+      margin-top: 4px;
+      background: #2563eb;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+ 
+    button:hover { background: #1d4ed8; }
+ 
+    .card {
+      display: none;
+      margin-top: 18px;
+      padding: 20px;
+      border-left: 5px solid #2563eb;
+    }
+ 
+    .card.visible { display: block; }
+ 
+    .card h2 {
+      margin: 0 0 14px;
+      color: #2563eb;
+    }
+ 
+    .card p {
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <form id="userForm">
+      <h1>User Details</h1>
+ 
+      <label>
+        Name
+        <input id="name" name="name" type="text" placeholder="Enter name" required />
+      </label>
+ 
+      <label>
+        Email ID
+        <input id="email" name="email" type="email" placeholder="Enter email" required />
+      </label>
+ 
+      <label>
+        Phone Number
+        <input id="phone" name="phone" type="tel" placeholder="Enter phone number" value="81xxxxx" required />
+      </label>
+ 
+      <label>
+        Gender
+        <select id="gender" name="gender" required>
+          <option value="" disabled>Select gender</option>
+          <option value="Female" selected>Female</option>
+          <option value="Male">Male</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+ 
+      <button type="submit">Display Details</button>
+    </form>
+ 
+    <section id="detailsCard" class="card" aria-live="polite">
+      <h2>User Details Card</h2>
+      <p><strong>Name:</strong> <span id="displayName"></span></p>
+      <p><strong>Email ID:</strong> <span id="displayEmail"></span></p>
+      <p><strong>Phone Number:</strong> <span id="displayPhone"></span></p>
+      <p><strong>Gender:</strong> <span id="displayGender"></span></p>
+    </section>
+  </main>
+ 
+  <script>
+    const form = document.getElementById("userForm");
+ 
+    form.addEventListener("submit", (event) => {
+      event.preventEvent?.();
+      event.preventDefault();
+ 
+      document.getElementById("displayName").textContent = document.getElementById("name").value;
+      document.getElementById("displayEmail").textContent = document.getElementById("email").value;
+      document.getElementById("displayPhone").textContent = document.getElementById("phone").value;
+      document.getElementById("displayGender").textContent = document.getElementById("gender").value;
+      document.getElementById("detailsCard").classList.add("visible");
+    });
+  </script>
+</body>
+</html>
