@@ -9,7 +9,6 @@ function EventCard({event}) {
 
     const handleClose = () => setShow(false);
     const handleShow = () => setShow(true);
-
     return ( 
         <>
     <Card style={{ width: '18rem' }}>
