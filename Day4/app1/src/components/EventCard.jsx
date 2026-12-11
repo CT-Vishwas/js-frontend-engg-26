@@ -1,11 +1,19 @@
 import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import christmasParty from '../assets/christmasParty.png'
+import { useState } from 'react';
+import EventModal from "../components/EventModal";
 
 function EventCard({event}) {
+    const [show, setShow] = useState(false);
+
+    const handleClose = () => setShow(false);
+    const handleShow = () => setShow(true);
+
     return ( 
+        <>
     <Card style={{ width: '18rem' }}>
-      <Card.Img variant="top" src={christmasParty}/>
+      <Card.Img variant="top" src={christmasParty} onClick={handleShow}/>
       <Card.Body>
         <Card.Title>{event.title}</Card.Title>
         <Card.Text>
@@ -14,6 +22,8 @@ function EventCard({event}) {
         <Button variant="primary">Go somewhere</Button>
       </Card.Body>
     </Card>
+    <EventModal showModal={show} event={event} handleClose={handleClose}/>
+    </>
      );
 }
 
