@@ -1,7 +1,6 @@
-import Container from "react-bootstrap/esm/Container";
 import AppFooter from "./AppFooter";
 import AppNavBar from "./AppNavBar";
-
+import { Container } from "react-bootstrap";
 
 function Layout({children}) {
     return ( 
