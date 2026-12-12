@@ -1,16 +1,12 @@
 // const events = 
 // export const getEvents = async () => events;
-const BASE_URL = 'http://localhost:5000/events';
+import { request } from './apiClient';
 
-export async function getEvents() {
-
-  try {
-    const res = await fetch(BASE_URL);
-    const data = await res.json();
-
-    return data;
-  } catch (error) {
-    console.log(error.message);
-
-  }
+export async function getEvents({signal} = {}) {
+  return request('/events', {signal});
 }
+
+export async function getEventById(id, {signal} ={}) {
+  return request(`/events/${id}`, {signal});
+}
+

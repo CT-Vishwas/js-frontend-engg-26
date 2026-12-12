@@ -1,6 +1,7 @@
 // import React, { useState } from 'react';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import { getEventById } from '../services/eventService';
 
 function EventDetails() {
     const { eventId } = useParams();
@@ -20,18 +21,8 @@ function EventDetails() {
                 setError(null);
                 setEvent(null);
 
-                const res = await fetch('', {signal: controller.signal})
-
-                if(res.status === 404){
-                    throw new Error("Event Not Found");
-                }
-
-                if(!res.ok){
-                    throw new Error('Failed to load event');
-                }
-
-                const data = await res.json();
-                setEvent(data);
+                const event = await getEventById(eventId, {signal: controller.signal});
+                setEvent(event);
             } catch(err){
                 if(err.name !== 'AbortError'){
                     setError(err.message || 'Something went wrong')
