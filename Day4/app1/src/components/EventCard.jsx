@@ -1,4 +1,4 @@
-import Button from 'react-bootstrap/Button';
+import { Link } from 'react-router';
 import Card from 'react-bootstrap/Card';
 import christmasParty from '../assets/christmasParty.png'
 import { useState } from 'react';
@@ -18,7 +18,7 @@ function EventCard({event}) {
         <Card.Text>
          {event.description}
         </Card.Text>
-        <Button variant="primary">Go somewhere</Button>
+        <Link to={`/events/${event.id}`} className='btn btn-success'>Details</Link>
       </Card.Body>
     </Card>
     <EventModal showModal={show} event={event} handleClose={handleClose}/>
