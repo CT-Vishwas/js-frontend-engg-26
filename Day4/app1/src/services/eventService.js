@@ -1,34 +1,16 @@
-const events = [
-  {
-    id: 1,
-    title: "Christmas Party 1",
-    description: "A christmas party in 2026",
-  },
-  {
-    id: 2,
-    title: "Christmas Party 2",
-    description: "A christmas party in 2026",
-  },
-  {
-    id: 3,
-    title: "Christmas Party 3",
-    description: "A christmas party in 2026",
-  },
-  {
-    id: 4,
-    title: "Christmas Party 2",
-    description: "A christmas party in 2026",
-  },
-  {
-    id: 5,
-    title: "Christmas Party 2",
-    description: "A christmas party in 2026",
-  },
-  {
-    id: 6,
-    title: "Christmas Party 2",
-    description: "A christmas party in 2026",
-  },
-];
+// const events = 
+// export const getEvents = async () => events;
+const BASE_URL = 'http://localhost:5000/events';
 
-export const getEvents = async () => events;
+export async function getEvents() {
+
+  try {
+    const res = await fetch(BASE_URL);
+    const data = await res.json();
+
+    return data;
+  } catch (error) {
+    console.log(error.message);
+
+  }
+}
