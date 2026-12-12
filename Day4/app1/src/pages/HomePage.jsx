@@ -1,42 +1,11 @@
 import { Container, Row, Col } from "react-bootstrap";
 import EventCard from "../components/EventCard";
-import { useEffect, useState } from "react";
-import { getEvents } from "../services/eventService";
 import { Link } from "react-router";
+import { useEvents } from "../context/Eventscontext";
 
 
 function HomePage() {
-    const [events, setEvents] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-      const controller = new AbortController();
-
-      async function loadHomePageEvents(){
-        try {
-          setLoading(true);
-          setError(null);
-          setEvents([]);
-
-          const eventList = await getEvents({signal: controller.signal});
-          setEvents(eventList);
-        } catch (err) {
-          if (err.name !== 'AbortError') {
-            setError(err.message || 'Something went wrong');
-            setEvents([]);
-          }
-        } finally {
-          if (!controller.signal.aborted) {
-            setLoading(false);
-          }
-        }
-      }
-
-      loadHomePageEvents();
-
-      return () => controller.abort();
-    }, []);
+    const { events, loading, error } = useEvents();
   
     return (
     // <div className="d-flex flex-column flex-md-row gap-2">
