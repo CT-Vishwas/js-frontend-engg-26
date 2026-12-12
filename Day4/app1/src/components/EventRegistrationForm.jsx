@@ -65,9 +65,19 @@ function EventRegistrationForm() {
           />
         </Form.Group>
 
-        <Button type="submit" disabled={submitting}>
-          {submitting ? 'Registering...' : 'Register Event'}
-        </Button>
+        <div className="d-flex gap-2">
+          <Button type="submit" disabled={submitting}>
+            {submitting ? 'Registering...' : 'Register Event'}
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => navigate('/')}
+            disabled={submitting}
+          >
+            Cancel
+          </Button>
+        </div>
       </Form>
     </Container>
   )

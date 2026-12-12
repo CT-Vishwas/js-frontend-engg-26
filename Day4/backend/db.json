@@ -1,32 +1,45 @@
 {
-"events":[{
-        "id": 1,
-        "title": "Christmas Party 1",
-        "description": "A christmas party in 2026"
-      },
-      {
-        "id": 2,
-        "title": "Christmas Party 2",
-        "description": "A christmas party in 2026"
-      },
-      {
-        "id": 3,
-        "title": "Christmas Party 3",
-        "description": "A christmas party in 2026"
-      },
-      {
-        "id": 4,
-        "title": "Christmas Party 2",
-        "description": "A christmas party in 2026"
-      },
-      {
-        "id": 5,
-        "title": "Christmas Party 2",
-        "description": "A christmas party in 2026"
-      },
-      {
-        "id": 6,
-        "title": "Christmas Party 2",
-        "description": "A christmas party in 2026"
-      }]
-}  
+  "events": [
+    {
+      "id": "1",
+      "title": "Christmas Party 1",
+      "description": "A christmas party in 2026"
+    },
+    {
+      "id": "2",
+      "title": "Christmas Party 2",
+      "description": "A christmas party in 2026"
+    },
+    {
+      "id": "3",
+      "title": "Christmas Party 3",
+      "description": "A christmas party in 2026"
+    },
+    {
+      "id": "4",
+      "title": "Christmas Party 2",
+      "description": "A christmas party in 2026"
+    },
+    {
+      "id": "5",
+      "title": "Christmas Party 2",
+      "description": "A christmas party in 2026"
+    },
+    {
+      "id": "6",
+      "title": "Christmas Party 2",
+      "description": "A christmas party in 2026"
+    },
+    {
+      "title": "New Years Eve Party 1 2027",
+      "description": "New Years Eve Party 1 2027",
+      "id": "U-DKB2pvqr4"
+    },
+    {
+      "title": "Christ Party 123",
+      "description": "Christ Party 123",
+      "id": "_bVF8HaKYnA"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

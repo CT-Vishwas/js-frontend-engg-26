@@ -13,8 +13,10 @@ function HomePage() {
     // </div>
 
     <Container className="my-4">
+      <div className="d-flex justify-content-between align-items-center p-4">
       <h2>Events</h2>
-      <Link to={"/events/register"} className="btn btn-primary">Register</Link>
+      <Link to={"/events/register"} className="btn btn-primary ">Add Event</Link>
+      </div>
       {loading ? (
         <p>Loading Events</p>
       ) : error ? (
