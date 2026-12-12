@@ -3,8 +3,12 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
+import Button from 'react-bootstrap/Button';
+import { useTheme } from '../hooks/useTheme';
 
 function AppNavBar() {
+  const { theme, toggleTheme } = useTheme();
+
  return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
@@ -26,6 +30,14 @@ function AppNavBar() {
               </NavDropdown.Item>
             </NavDropdown>
           </Nav>
+          <Button
+            variant="outline-secondary"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          >
+            {theme === 'light' ? 'Dark' : 'Light'}
+          </Button>
         </Navbar.Collapse>
       </Container>
     </Navbar>

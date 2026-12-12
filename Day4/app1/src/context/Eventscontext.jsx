@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import {getEvents} from "../services/eventService";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createEvent, getEvents } from "../services/eventService";
 
 const EventsContext = createContext(null);
 
@@ -36,9 +36,16 @@ export function EventsProvider({children}) {
         };
     }, []);
 
+    const addEvent = useCallback(async (eventData) => {
+        const createdEvent = await createEvent(eventData);
+        setEvents((currentEvents) => [...currentEvents, createdEvent]);
+        setError(null);
+        return createdEvent;
+    }, []);
+
     const value = useMemo(
-        () => ({ events, loading, error }),
-        [events, loading, error]
+        () => ({ events, loading, error, addEvent }),
+        [events, loading, error, addEvent]
     );
 
     return (

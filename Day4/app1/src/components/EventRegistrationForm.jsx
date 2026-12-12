@@ -1,12 +1,31 @@
 import { useState } from 'react'
+import { Alert, Button, Container, Form } from 'react-bootstrap'
+import { useNavigate } from 'react-router'
+import { useEvents } from '../context/Eventscontext'
 
 function EventRegistrationForm() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState(null)
+  const { addEvent } = useEvents()
+  const navigate = useNavigate()
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    console.log({ title, description })
+
+    try {
+      setSubmitting(true)
+      setError(null)
+      await addEvent({ title, description })
+      setTitle('')
+      setDescription('')
+      navigate('/')
+    } catch (err) {
+      setError(err.message || 'Failed to register event')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   function handleChange(event) {
@@ -18,30 +37,39 @@ function EventRegistrationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div>
-        <label htmlFor="title">Title</label>
-        <input
-          id="title"
-          type="text"
-          value={title}
-          onChange={handleChange}
-          required
-        />
-      </div>
+    <Container className="my-4">
+      <h2>Register Event</h2>
+      {error && <Alert variant="danger">{error}</Alert>}
 
-      <div>
-        <label htmlFor="description">Description</label>
-        <textarea
-          id="description"
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
-          required
-        />
-      </div>
+      <Form onSubmit={handleSubmit}>
+        <Form.Group className="mb-3" controlId="title">
+          <Form.Label>Title</Form.Label>
+          <Form.Control
+            type="text"
+            value={title}
+            onChange={handleChange}
+            required
+            disabled={submitting}
+          />
+        </Form.Group>
 
-      <button type="submit">Register Event</button>
-    </form>
+        <Form.Group className="mb-3" controlId="description">
+          <Form.Label>Description</Form.Label>
+          <Form.Control
+            as="textarea"
+            rows={4}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            required
+            disabled={submitting}
+          />
+        </Form.Group>
+
+        <Button type="submit" disabled={submitting}>
+          {submitting ? 'Registering...' : 'Register Event'}
+        </Button>
+      </Form>
+    </Container>
   )
 }
 

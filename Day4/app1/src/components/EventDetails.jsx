@@ -1,10 +1,13 @@
 // import React, { useState } from 'react';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
+import { Button, Col, Container, Row } from 'react-bootstrap';
 import { getEventById } from '../services/eventService';
+import christmasParty from '../assets/christmasParty.png';
 
 function EventDetails() {
     const { eventId } = useParams();
+    const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [event, setEvent] = useState(null);
@@ -48,11 +51,35 @@ function EventDetails() {
 
     if(!event) return null;
 
-    return ( 
-        <>
-        <h1>Event Details</h1>
-        <p>Event ID: {eventId}</p>
-        </>
+    const eventImage = event.image || event.imageUrl || christmasParty;
+
+    return (
+        <Container className="my-4">
+            <Button
+                variant="outline-secondary"
+                className="mb-4"
+                onClick={() => navigate(-1)}
+            >
+                Back
+            </Button>
+
+            <Row className="align-items-start g-4">
+                <Col lg={7}>
+                    <h1>{event.title || 'Event Details'}</h1>
+                    {event.description && <p>{event.description}</p>}
+                    {event.date && <p><strong>Date:</strong> {event.date}</p>}
+                    {event.location && <p><strong>Location:</strong> {event.location}</p>}
+                    <p className="text-secondary">Event ID: {eventId}</p>
+                </Col>
+                <Col lg={5}>
+                    <img
+                        src={eventImage}
+                        alt={event.title || 'Event'}
+                        className="img-fluid rounded shadow-sm w-100"
+                    />
+                </Col>
+            </Row>
+        </Container>
      );
 }
 
